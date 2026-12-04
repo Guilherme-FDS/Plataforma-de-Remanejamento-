@@ -64,6 +64,8 @@ export interface Remanejamento {
   lateralidade: Lateralidade;
   contraindicacao: string | null;
   observacoes: string | null;
+  /** Parecer: local para onde a pessoa foi remanejada. */
+  parecer: string | null;
   profissional: string | null;
 
   /** 'planilha' para o que veio da importação, 'sistema' para o resto. */

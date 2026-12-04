@@ -44,6 +44,7 @@ const BASE: Remanejamento = {
   lateralidade: null,
   contraindicacao: null,
   observacoes: null,
+  parecer: null,
   profissional: null,
   origem: "sistema",
   linhaOrigem: null,

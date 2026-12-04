@@ -46,6 +46,7 @@ export default function FormularioLancamento({
   const [tipo, setTipo] = useState<TipoRestricao | "">("");
   const [profissional, setProfissional] = useState("");
   const [observacoes, setObservacoes] = useState("");
+  const [parecer, setParecer] = useState("");
   const [salvo, setSalvo] = useState<{ colaboradorId: number } | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
@@ -129,6 +130,7 @@ export default function FormularioLancamento({
         tipo,
         profissional: profissional || null,
         observacoes: observacoes || null,
+        parecer: parecer || null,
       });
       if (res.ok && res.colaboradorId) {
         setSalvo({ colaboradorId: res.colaboradorId });
@@ -155,6 +157,7 @@ export default function FormularioLancamento({
     setTipo("");
     setProfissional("");
     setObservacoes("");
+    setParecer("");
     setSalvo(null);
     setErro(null);
   }
@@ -493,6 +496,18 @@ export default function FormularioLancamento({
               id="observacoes"
               value={observacoes}
               onChange={(e) => setObservacoes(e.target.value)}
+              className={campo}
+            />
+          </div>
+          <div className="sm:col-span-2">
+            <label className={rotuloCampo} htmlFor="parecer">
+              Parecer — local onde foi remanejado
+            </label>
+            <input
+              id="parecer"
+              value={parecer}
+              onChange={(e) => setParecer(e.target.value)}
+              placeholder="Ex.: Expedição — conferência de notas"
               className={campo}
             />
           </div>

@@ -102,6 +102,7 @@ export async function editarRemanejamento(
     tipo: string;
     profissional: string | null;
     observacoes: string | null;
+    parecer: string | null;
   },
 ): Promise<{ ok: boolean; erro?: string }> {
   const { user, unidadeId, erro } = await verificarPodeGerenciar();
@@ -153,6 +154,7 @@ export async function editarRemanejamento(
       lado: dados.lateralidade || null,
       contraindicacao: dados.contraindicacao || null,
       observacoes: dados.observacoes || null,
+      parecer: dados.parecer?.trim() || null,
       profissional_id: profissionalId,
     })
     .eq("id", id);
@@ -229,6 +231,7 @@ export async function salvarRemanejamento(dados: {
   tipo: string;
   profissional: string | null;
   observacoes: string | null;
+  parecer: string | null;
 }): Promise<{ ok: boolean; erro?: string; colaboradorId?: number }> {
   const { user, unidadeId, erro } = await verificarPodeGerenciar();
   if (!user) return { ok: false, erro: erro ?? "Sem permissão." };
@@ -368,6 +371,7 @@ export async function salvarRemanejamento(dados: {
     lado: dados.lateralidade || null,
     contraindicacao: dados.contraindicacao || null,
     observacoes: dados.observacoes || null,
+    parecer: dados.parecer?.trim() || null,
     profissional_id: profissionalId,
     criado_por: user.id,
     origem: "sistema",

@@ -49,6 +49,7 @@ interface LinhaView {
   lado: Remanejamento["lateralidade"];
   contraindicacao: string | null;
   observacoes: string | null;
+  parecer: string | null;
   profissional: string | null;
   origem: string;
   linha_origem: number | null;
@@ -78,6 +79,7 @@ function converter(l: LinhaView): Remanejamento {
     lateralidade: l.lado,
     contraindicacao: l.contraindicacao,
     observacoes: l.observacoes,
+    parecer: l.parecer,
     profissional: l.profissional,
     origem: l.origem,
     linhaOrigem: l.linha_origem,
