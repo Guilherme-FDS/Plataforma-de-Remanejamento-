@@ -9,7 +9,13 @@
 -- coluna entra no meio da lista.
 --
 -- Rode DEPOIS de 0015_observabilidade.sql.
+--
+-- Tudo numa transação: se qualquer passo falhar (ex.: algum objeto criado
+-- fora das migrations depender da view), nada é aplicado e o banco fica
+-- exatamente como estava.
 -- ==========================================================================
+
+begin;
 
 alter table remanejamentos add column if not exists parecer text;
 
@@ -42,5 +48,7 @@ left join supervisores  sup  on sup.id = r.supervisor_id
 left join segmentos     seg  on seg.id = r.segmento_id
 left join regioes_corporais reg on reg.id = seg.regiao_id
 left join profissionais prof on prof.id = r.profissional_id;
+
+commit;
 
 notify pgrst, 'reload schema';
