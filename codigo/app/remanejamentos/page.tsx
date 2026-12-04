@@ -1,10 +1,8 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import Filtros from "@/components/Filtros";
-import { BotaoEncerrar } from "@/components/BotaoEncerrar";
-import { BotaoExcluir } from "@/components/BotaoExcluir";
 import { BotaoRestaurar } from "@/components/BotaoRestaurar";
-import { Cabecalho, Cartao, Selo, Vazio } from "@/components/ui";
+import { Cabecalho, Cartao, LinkLapis, Selo, Vazio } from "@/components/ui";
 import {
   MESES_CURTOS,
   TIPO_ROTULO,
@@ -63,7 +61,6 @@ export default async function ListaRemanejamentos({
     verExcluidos ? listarRemanejamentosExcluidos() : listarRemanejamentos(),
     perfilAtual(),
   ]);
-  const podeEditar = perfil?.papel === "lancador" || perfil?.papel === "operador";
   const podeExcluir = perfil?.papel === "operador";
   const anos = anosDisponiveis(todos);
 
@@ -226,8 +223,6 @@ export default async function ListaRemanejamentos({
                 key={r.id}
                 r={r}
                 ref_={ref}
-                podeEditar={podeEditar}
-                podeExcluir={podeExcluir}
               />
             ))}
           </ul>
@@ -252,8 +247,6 @@ export default async function ListaRemanejamentos({
                     key={r.id}
                     r={r}
                     ref_={ref}
-                    podeEditar={podeEditar}
-                    podeExcluir={podeExcluir}
                   />
                 ))}
               </tbody>
@@ -266,21 +259,12 @@ export default async function ListaRemanejamentos({
   );
 }
 
-/** Caso ainda aberto: dá para editar, encerrar ou excluir. */
-function casoAberto(r: Remanejamento, ref_: Date) {
-  return situacaoDe(r, ref_) !== "encerrado";
-}
-
 function CartaoCaso({
   r,
   ref_,
-  podeEditar,
-  podeExcluir,
 }: {
   r: Remanejamento;
   ref_: Date;
-  podeEditar: boolean;
-  podeExcluir: boolean;
 }) {
   const dias = diasAteFim(r, ref_);
   return (
@@ -309,18 +293,9 @@ function CartaoCaso({
           <span className="text-sky-600"> (em {dias}d)</span>
         )}
       </p>
-      {podeEditar && casoAberto(r, ref_) && (
-        <div className="mt-2.5 flex flex-wrap items-center gap-2">
-          <Link
-            href={`/remanejamentos/${r.id}/editar`}
-            className="inline-flex items-center rounded border border-slate-200 px-3 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
-          >
-            Editar
-          </Link>
-          <BotaoEncerrar id={r.id} />
-          {podeExcluir && <BotaoExcluir id={r.id} />}
-        </div>
-      )}
+      <div className="mt-2.5">
+        <LinkLapis id={r.id} />
+      </div>
     </li>
   );
 }
@@ -328,13 +303,9 @@ function CartaoCaso({
 function Linha({
   r,
   ref_,
-  podeEditar,
-  podeExcluir,
 }: {
   r: Remanejamento;
   ref_: Date;
-  podeEditar: boolean;
-  podeExcluir: boolean;
 }) {
   const fim = previsaoFim(r);
   const dias = diasAteFim(r, ref_);
@@ -377,18 +348,7 @@ function Linha({
         <Selo situacao={situacaoDe(r, ref_)} />
       </td>
       <td className="px-3 py-3">
-        {podeEditar && casoAberto(r, ref_) && (
-          <div className="flex flex-col gap-1">
-            <Link
-              href={`/remanejamentos/${r.id}/editar`}
-              className="inline-flex items-center rounded border border-slate-200 px-2 py-1 text-xs text-slate-600 hover:bg-slate-50"
-            >
-              Editar
-            </Link>
-            <BotaoEncerrar id={r.id} />
-            {podeExcluir && <BotaoExcluir id={r.id} />}
-          </div>
-        )}
+        <LinkLapis id={r.id} />
       </td>
     </tr>
   );

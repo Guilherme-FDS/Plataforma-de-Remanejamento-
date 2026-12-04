@@ -224,3 +224,36 @@ export function Modal({
     </div>
   );
 }
+
+/** Ícone de lápis (contorno). */
+export function IconeLapis({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M16.86 3.49a2.1 2.1 0 0 1 2.97 2.97L8.5 17.8 4 19l1.2-4.5L16.86 3.49Z" />
+      <path d="M15 5.5 18.5 9" />
+    </svg>
+  );
+}
+
+/** Botão-lápis que abre o cadastro de um caso (edição ou só leitura). */
+export function LinkLapis({ id }: { id: number }) {
+  return (
+    <Link
+      href={`/remanejamentos/${id}/editar`}
+      title="Abrir cadastro"
+      aria-label="Abrir cadastro"
+      className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white text-gtf-700 transition hover:border-slate-300 hover:bg-slate-50"
+    >
+      <IconeLapis />
+    </Link>
+  );
+}
