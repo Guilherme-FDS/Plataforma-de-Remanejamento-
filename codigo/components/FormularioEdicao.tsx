@@ -350,7 +350,7 @@ export default function FormularioEdicao({
           </div>
           <div className="sm:col-span-2">
             <label className={rotuloCampo} htmlFor="parecer">
-              Parecer — local onde foi remanejado
+              Local de remanejamento
             </label>
             <input
               id="parecer"
