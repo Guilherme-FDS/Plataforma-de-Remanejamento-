@@ -3,7 +3,8 @@
 import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { editarRemanejamento } from "@/app/actions/remanejamentos";
-import { formatarDataObj, somarDias } from "@/lib/calculos";
+import { BotaoExcluir } from "@/components/BotaoExcluir";
+import { formatarData, formatarDataObj, somarDias } from "@/lib/calculos";
 import type { DuracaoTipo, Listas, Remanejamento, TipoRestricao } from "@/lib/tipos";
 
 const DURACOES: { valor: DuracaoTipo; rotulo: string }[] = [
@@ -23,9 +24,14 @@ const campo =
 export default function FormularioEdicao({
   remanj,
   listas,
+  somenteLeitura = false,
+  podeExcluir = false,
 }: {
   remanj: Remanejamento;
   listas: Listas;
+  /** Encerrado, excluído ou perfil visualizador: campos travados, sem botões. */
+  somenteLeitura?: boolean;
+  podeExcluir?: boolean;
 }) {
   const router = useRouter();
   const [setor, setSetor] = useState(remanj.setor ?? "");
@@ -73,7 +79,7 @@ export default function FormularioEdicao({
 
   function enviar(e: React.FormEvent) {
     e.preventDefault();
-    if (faltando.length > 0) return;
+    if (somenteLeitura || faltando.length > 0) return;
     setErro(null);
     startTransition(async () => {
       const res = await editarRemanejamento(remanj.id, {
@@ -102,6 +108,8 @@ export default function FormularioEdicao({
 
   return (
     <form onSubmit={enviar} className="space-y-5">
+      {/* `disabled` num fieldset trava todos os campos e botões de dentro. */}
+      <fieldset disabled={somenteLeitura} className="min-w-0 space-y-5">
       {/* Identificação — somente leitura */}
       <fieldset className="rounded-xl border border-slate-200 bg-slate-50 p-5">
         <legend className="px-1 text-sm font-semibold text-slate-900">
@@ -342,7 +350,7 @@ export default function FormularioEdicao({
           </div>
           <div className="sm:col-span-2">
             <label className={rotuloCampo} htmlFor="parecer">
-              Parecer — local onde foi remanejado
+              Local de remanejamento
             </label>
             <input
               id="parecer"
@@ -354,8 +362,10 @@ export default function FormularioEdicao({
           </div>
         </div>
       </fieldset>
+      </fieldset>
 
-      <div className="flex flex-wrap items-center gap-3">
+      {!somenteLeitura && (
+      <div className="flex flex-wrap items-center gap-3 border-t border-slate-200 pt-5">
         <button
           type="submit"
           disabled={faltando.length > 0 || pending}
@@ -375,7 +385,16 @@ export default function FormularioEdicao({
           <p className="text-xs text-slate-500">Falta: {faltando.join(", ")}.</p>
         )}
         {erro && <p className="text-xs text-rose-600">{erro}</p>}
+        {podeExcluir && (
+          <div className="ml-auto">
+            <BotaoExcluir
+              id={remanj.id}
+              descricao={`o caso de ${remanj.nome} (início ${formatarData(remanj.dataInicio)})`}
+            />
+          </div>
+        )}
       </div>
+      )}
     </form>
   );
 }

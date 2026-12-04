@@ -86,6 +86,25 @@ async function verificarPodeExcluir() {
   return { user, unidadeId, erro: null };
 }
 
+/**
+ * Caso encerrado é só leitura: não edita, não exclui, não encerra de novo.
+ * A tela já esconde os botões; isto barra quem chamar a action direto.
+ */
+async function bloqueioEncerrado(
+  supabase: SupabaseCliente,
+  id: number,
+): Promise<string | null> {
+  const { data } = await supabase
+    .from("remanejamentos")
+    .select("data_encerramento")
+    .eq("id", id)
+    .maybeSingle();
+  if (!data) return "Caso não encontrado.";
+  return data.data_encerramento
+    ? "Caso encerrado: só é possível visualizar."
+    : null;
+}
+
 export async function editarRemanejamento(
   id: number,
   dados: {
@@ -109,6 +128,9 @@ export async function editarRemanejamento(
   if (!user) return { ok: false, erro: erro ?? "Sem permissão." };
 
   const supabase = clienteServidor();
+
+  const bloqueio = await bloqueioEncerrado(supabase, id);
+  if (bloqueio) return { ok: false, erro: bloqueio };
 
   // Filtrar por unidade não é opcional: duas unidades podem ter setores de
   // mesmo nome, e sem isso o maybeSingle() encontraria duas linhas e falharia.
@@ -198,6 +220,9 @@ export async function encerrarRemanejamento(
   if (!user) return { ok: false, erro: erro ?? "Sem permissão." };
 
   const supabase = clienteServidor();
+  const bloqueio = await bloqueioEncerrado(supabase, id);
+  if (bloqueio) return { ok: false, erro: bloqueio };
+
   const { error } = await supabase
     .from("remanejamentos")
     .update({
@@ -406,6 +431,9 @@ export async function excluirRemanejamento(
   if (!user) return { ok: false, erro: erro ?? "Sem permissão." };
 
   const supabase = clienteServidor();
+  const bloqueio = await bloqueioEncerrado(supabase, id);
+  if (bloqueio) return { ok: false, erro: bloqueio };
+
   const { error } = await supabase
     .from("remanejamentos")
     .update({
