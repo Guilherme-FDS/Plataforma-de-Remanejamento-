@@ -129,6 +129,13 @@ export default async function FichaColaborador({
                   </p>
                 )}
 
+                {r.parecer && (
+                  <p className="mt-1 text-sm leading-snug text-slate-600">
+                    <span className="font-medium">Parecer: </span>
+                    {r.parecer}
+                  </p>
+                )}
+
                 {r.observacoes && (
                   <p className="mt-1 text-sm leading-snug text-slate-500">
                     {r.observacoes}

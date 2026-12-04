@@ -41,6 +41,7 @@ export default function FormularioEdicao({
   const [tipo, setTipo] = useState<TipoRestricao | "">(remanj.tipo);
   const [profissional, setProfissional] = useState(remanj.profissional ?? "");
   const [observacoes, setObservacoes] = useState(remanj.observacoes ?? "");
+  const [parecer, setParecer] = useState(remanj.parecer ?? "");
   const [erro, setErro] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
@@ -89,6 +90,7 @@ export default function FormularioEdicao({
         tipo,
         profissional: profissional || null,
         observacoes: observacoes || null,
+        parecer: parecer || null,
       });
       if (res.ok) {
         router.push(`/colaboradores/${remanj.colaboradorId}`);
@@ -335,6 +337,18 @@ export default function FormularioEdicao({
               id="observacoes"
               value={observacoes}
               onChange={(e) => setObservacoes(e.target.value)}
+              className={campo}
+            />
+          </div>
+          <div className="sm:col-span-2">
+            <label className={rotuloCampo} htmlFor="parecer">
+              Parecer — local onde foi remanejado
+            </label>
+            <input
+              id="parecer"
+              value={parecer}
+              onChange={(e) => setParecer(e.target.value)}
+              placeholder="Ex.: Expedição — conferência de notas"
               className={campo}
             />
           </div>
