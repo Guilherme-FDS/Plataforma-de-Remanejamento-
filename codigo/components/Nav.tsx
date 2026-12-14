@@ -25,6 +25,7 @@ const FUNCAO_ROTULO: Record<string, string> = {
   enfermeiro: "Enfermeiro(a)",
   ergonomista: "Ergonomista",
   tecnico_seguranca: "Técnico(a) de Segurança",
+  assistente: "Assistente",
 };
 
 const PAPEL_ROTULO: Record<string, string> = {

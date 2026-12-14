@@ -94,7 +94,7 @@ Estende `auth.users` (1:1 por `id`):
 ```
 id                uuid PK, FK auth.users
 nome              text NOT NULL
-funcao            funcao_usuario NOT NULL  -- enum: medico, enfermeiro, ergonomista, tecnico_seguranca
+funcao            funcao_usuario NOT NULL  -- enum: medico, enfermeiro, ergonomista, tecnico_seguranca, assistente
 registro          text
 admin             boolean DEFAULT false   -- gerencia outros usuários
 ativo             boolean DEFAULT true

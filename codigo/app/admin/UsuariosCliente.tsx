@@ -18,6 +18,7 @@ const FUNCOES = [
   { v: "enfermeiro", r: "Enfermeiro(a)" },
   { v: "ergonomista", r: "Ergonomista" },
   { v: "tecnico_seguranca", r: "Técnico(a) de Segurança" },
+  { v: "assistente", r: "Assistente" },
 ];
 
 const PAPEIS: { v: Papel; r: string; descricao: string }[] = [
